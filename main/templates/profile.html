@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50 min-h-screen font-sans">
+  <div class="min-h-screen flex flex-col items-center justify-center">
+    
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-900 to-purple-800 text-white px-8 py-5 w-full flex items-center justify-between shadow-lg rounded-b-3xl mb-8">
+      <span class="text-2xl font-extrabold tracking-wide">Your Profile</span>
+      <nav class="flex items-center gap-8">
+        <a href="{% url 'home' %}" title="Home" class="hover:text-orange-400 transition"><i class="fa-solid fa-house text-2xl"></i></a>
+  <a href="{% url 'history' %}" title="Orders" class="hover:text-orange-400 transition"><i class="fa-solid fa-box text-2xl"></i></a>
+        <a href="{% url 'inbox' %}" title="Inbox" class="hover:text-orange-400 transition"><i class="fa-solid fa-envelope text-2xl"></i></a>
+        <a href="{% url 'settings' %}" title="Settings" class="hover:text-orange-400 transition"><i class="fa-solid fa-gear text-2xl"></i></a>
+        <a href="{% url 'profile' %}" title="Profile" class="hover:text-orange-400 transition"><i class="fa-solid fa-user text-2xl"></i></a>
+        <a href="{% url 'support' %}" title="Support" class="hover:text-orange-400 transition"><i class="fa-solid fa-circle-info text-2xl"></i></a>
+        <a href="{% url 'porter_details' %}" title="Porter Details" class="hover:text-orange-400 transition"><i class="fa-solid fa-truck text-2xl"></i></a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col items-center justify-center">
+      <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md flex flex-col items-center gap-6">
+        <div class="bg-blue-200 w-24 h-24 rounded-full flex items-center justify-center text-blue-800 text-4xl font-extrabold shadow-lg">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-800">Your Profile</h2>
+        <div class="w-full space-y-2">
+          <p class="font-semibold text-gray-700">Name: <span class="font-normal">Mohan</span></p>
+          <p class="font-semibold text-gray-700">Email: <span class="font-normal">mohan@example.com</span></p>
+          <p class="font-semibold text-gray-700">Phone: <span class="font-normal">+91-9876543210</span></p>
+        </div>
+        <a href="#" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-xl shadow-lg font-semibold transition">Edit Profile</a>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Booking History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50 min-h-screen font-sans">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-900 to-purple-800 text-white px-8 py-5 flex items-center justify-between shadow-lg rounded-b-3xl">
+      <span class="text-2xl font-extrabold tracking-wide">Porter <span class="text-orange-400">Clone</span></span>
+      <nav class="flex items-center gap-8">
+        <a href="{% url 'home' %}" title="Home" class="hover:text-orange-400 transition"><i class="fa-solid fa-house text-2xl"></i></a>
+  <a href="{% url 'history' %}" title="Orders" class="hover:text-orange-400 transition"><i class="fa-solid fa-box text-2xl"></i></a>
+        <a href="{% url 'inbox' %}" title="Inbox" class="hover:text-orange-400 transition"><i class="fa-solid fa-envelope text-2xl"></i></a>
+        <a href="{% url 'settings' %}" title="Settings" class="hover:text-orange-400 transition"><i class="fa-solid fa-gear text-2xl"></i></a>
+        <a href="{% url 'profile' %}" title="Profile" class="hover:text-orange-400 transition"><i class="fa-solid fa-user text-2xl"></i></a>
+        <a href="{% url 'support' %}" title="Support" class="hover:text-orange-400 transition"><i class="fa-solid fa-circle-info text-2xl"></i></a>
+        <a href="{% url 'porter_details' %}" title="Porter Details" class="hover:text-orange-400 transition"><i class="fa-solid fa-truck text-2xl"></i></a>
+      </nav>
+    </header>
+
+    <!-- Step Indicator -->
+    <div class="flex justify-center items-center gap-4 py-6">
+      <div class="flex flex-col items-center">
+        <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">1</div>
+        <span class="text-xs mt-2 font-semibold text-blue-600">Booking</span>
+      </div>
+      <div class="h-1 w-8 bg-blue-200 rounded"></div>
+      <div class="flex flex-col items-center">
+        <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">2</div>
+        <span class="text-xs mt-2 font-semibold text-blue-600">Confirm</span>
+      </div>
+      <div class="h-1 w-8 bg-blue-200 rounded"></div>
+      <div class="flex flex-col items-center">
+        <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">3</div>
+        <span class="text-xs mt-2 font-semibold text-blue-600">History</span>
+      </div>
+    </div>
+
+    <!-- Booking History Dashboard -->
+    <div class="flex-1 px-8 pb-8">
+      <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">Your Orders</h2>
+      <!-- Filter Bar -->
+      <div class="flex justify-center gap-4 mb-6">
+        <button class="px-4 py-2 rounded-lg bg-blue-100 text-blue-700 font-semibold hover:bg-blue-200 transition">All</button>
+        <button class="px-4 py-2 rounded-lg bg-green-100 text-green-700 font-semibold hover:bg-green-200 transition">Completed</button>
+        <button class="px-4 py-2 rounded-lg bg-orange-100 text-orange-700 font-semibold hover:bg-orange-200 transition">Upcoming</button>
+      </div>
+      {% if bookings %}
+      <div class="space-y-6">
+        {% for booking in bookings %}
+        <div class="bg-white rounded-2xl shadow-xl p-6 flex flex-col md:flex-row md:items-center gap-6">
+          <div class="flex-1">
+            <div class="flex items-center gap-2 mb-2">
+              <i class="fa-solid fa-truck text-green-600 text-xl"></i>
+              <span class="font-bold text-lg">{{ booking.vehicle_type }}</span>
+            </div>
+            <p class="text-gray-700 font-semibold">₹{{ booking.fare }}</p>
+            <p class="text-sm text-gray-500 mt-1">{{ booking.pickup }} <span class="mx-2">→</span> {{ booking.drop }}</p>
+            <p class="text-xs text-gray-400 mt-2">{{ booking.created_at }}</p>
+          </div>
+          <div class="flex flex-col items-end gap-2">
+            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold">Completed</span>
+            <a href="#" class="text-blue-600 hover:underline text-sm">View Details</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-gray-500 text-center">No bookings yet</p>
+      {% endif %}
+    </div>
+
+    <!-- ...no bottom nav, navigation is now in header... -->
+  </div>
+</body>
+</html>

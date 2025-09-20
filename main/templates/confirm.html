@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Confirm Booking</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50 min-h-screen font-sans">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-900 to-purple-800 text-white px-8 py-5 flex items-center justify-between shadow-lg rounded-b-3xl">
+      <span class="text-2xl font-extrabold tracking-wide">Porter <span class="text-orange-400">Clone</span></span>
+      <nav class="flex items-center gap-8">
+        <a href="{% url 'home' %}" title="Home" class="hover:text-orange-400 transition"><i class="fa-solid fa-house text-2xl"></i></a>
+  <a href="{% url 'history' %}" title="Orders" class="hover:text-orange-400 transition"><i class="fa-solid fa-box text-2xl"></i></a>
+        <a href="{% url 'inbox' %}" title="Inbox" class="hover:text-orange-400 transition"><i class="fa-solid fa-envelope text-2xl"></i></a>
+        <a href="{% url 'settings' %}" title="Settings" class="hover:text-orange-400 transition"><i class="fa-solid fa-gear text-2xl"></i></a>
+        <a href="{% url 'profile' %}" title="Profile" class="hover:text-orange-400 transition"><i class="fa-solid fa-user text-2xl"></i></a>
+        <a href="{% url 'support' %}" title="Support" class="hover:text-orange-400 transition"><i class="fa-solid fa-circle-info text-2xl"></i></a>
+        <a href="{% url 'porter_details' %}" title="Porter Details" class="hover:text-orange-400 transition"><i class="fa-solid fa-truck text-2xl"></i></a>
+      </nav>
+    </header>
+
+    <!-- Step Indicator -->
+    <div class="flex justify-center items-center gap-4 py-6">
+      <div class="flex flex-col items-center">
+        <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">1</div>
+        <span class="text-xs mt-2 font-semibold text-blue-600">Booking</span>
+      </div>
+      <div class="h-1 w-8 bg-blue-200 rounded"></div>
+      <div class="flex flex-col items-center">
+        <div class="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold">2</div>
+        <span class="text-xs mt-2 font-semibold text-blue-600">Confirm</span>
+      </div>
+      <div class="h-1 w-8 bg-blue-200 rounded"></div>
+      <div class="flex flex-col items-center">
+        <div class="bg-gray-200 text-gray-500 rounded-full w-10 h-10 flex items-center justify-center font-bold">3</div>
+        <span class="text-xs mt-2 font-semibold text-gray-500">History</span>
+      </div>
+    </div>
+
+    <!-- Confirmation Card -->
+    <div class="flex-1 px-8 pb-8 flex flex-col items-center justify-center">
+      <div class="bg-white rounded-2xl shadow-xl p-8 space-y-6 max-w-lg w-full">
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-location-dot text-blue-600 text-2xl"></i>
+          <p class="font-semibold text-lg">Pickup: <span class="text-gray-700">{{ booking.pickup }}</span></p>
+        </div>
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-location-arrow text-orange-500 text-2xl"></i>
+          <p class="font-semibold text-lg">Drop: <span class="text-gray-700">{{ booking.drop }}</span></p>
+        </div>
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-truck text-green-600 text-2xl"></i>
+          <p class="font-semibold text-lg">Vehicle: <span class="text-gray-700">{{ booking.vehicle_type }}</span></p>
+        </div>
+        <div class="flex items-center gap-4">
+          <i class="fa-solid fa-indian-rupee-sign text-purple-600 text-2xl"></i>
+          <p class="font-semibold text-lg">Fare: <span class="text-gray-700">₹{{ booking.fare }}</span></p>
+        </div>
+      </div>
+      <a href="{% url 'home' %}" class="mt-8 w-full max-w-lg block py-4 bg-green-600 hover:bg-green-700 text-white rounded-xl shadow-lg text-center text-lg font-semibold transition">Confirm & Back to Home</a>
+    </div>
+
+    <!-- ...no bottom nav, navigation is now in header... -->
+  </div>
+</body>
+</html>

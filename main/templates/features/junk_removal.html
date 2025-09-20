@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="min-h-screen flex flex-col">
+  <header class="bg-gradient-to-r from-blue-900 to-purple-800 text-white px-8 py-5 flex items-center justify-between shadow-lg rounded-b-3xl">
+    <span class="text-2xl font-extrabold tracking-wide">Junk Removal</span>
+    <nav class="flex items-center gap-8">
+      <a href="{% url 'home' %}" title="Home"><i class="fa-solid fa-house text-2xl"></i></a>
+      <a href="{% url 'history' %}" title="Orders"><i class="fa-solid fa-box text-2xl"></i></a>
+      <a href="{% url 'inbox' %}" title="Inbox"><i class="fa-solid fa-envelope text-2xl"></i></a>
+      <a href="{% url 'settings' %}" title="Settings"><i class="fa-solid fa-gear text-2xl"></i></a>
+      <a href="{% url 'profile' %}" title="Profile"><i class="fa-solid fa-user text-2xl"></i></a>
+      <a href="{% url 'support' %}" title="Support"><i class="fa-solid fa-circle-info text-2xl"></i></a>
+      <a href="{% url 'porter_details' %}" title="Porter Details"><i class="fa-solid fa-truck text-2xl"></i></a>
+    </nav>
+  </header>
+  <main class="flex-1 flex flex-col items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md flex flex-col items-center gap-6 mt-8">
+      <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Junk Removal</h2>
+      <p class="text-gray-700 text-center">Quick and easy junk removal. Our porters help you clear out unwanted items and keep your space tidy.</p>
+      <a href="{% url 'booking' %}" class="mt-6 bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-xl shadow-lg font-semibold transition">Book Junk Removal</a>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support & Help</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50 min-h-screen font-sans">
+  <div class="min-h-screen flex flex-col">
+    <!-- Header Navigation -->
+    <header class="bg-gradient-to-r from-blue-900 to-purple-800 text-white px-8 py-5 flex items-center justify-between shadow-lg rounded-b-3xl">
+      <span class="text-2xl font-extrabold tracking-wide">Support & Help</span>
+      <nav class="flex items-center gap-8">
+        <a href="{% url 'home' %}" title="Home" class="hover:text-orange-400 transition"><i class="fa-solid fa-house text-2xl"></i></a>
+  <a href="{% url 'history' %}" title="Orders" class="hover:text-orange-400 transition"><i class="fa-solid fa-box text-2xl"></i></a>
+        <a href="{% url 'inbox' %}" title="Inbox" class="hover:text-orange-400 transition"><i class="fa-solid fa-envelope text-2xl"></i></a>
+        <a href="{% url 'settings' %}" title="Settings" class="hover:text-orange-400 transition"><i class="fa-solid fa-gear text-2xl"></i></a>
+        <a href="{% url 'profile' %}" title="Profile" class="hover:text-orange-400 transition"><i class="fa-solid fa-user text-2xl"></i></a>
+        <a href="{% url 'support' %}" title="Support" class="hover:text-orange-400 transition"><i class="fa-solid fa-circle-info text-2xl"></i></a>
+        <a href="{% url 'porter_details' %}" title="Porter Details" class="hover:text-orange-400 transition"><i class="fa-solid fa-truck text-2xl"></i></a>
+      </nav>
+    </header>
+    <main class="flex-1 flex flex-col items-center justify-center">
+      <div class="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md flex flex-col gap-6 mt-8">
+        <h2 class="text-2xl font-bold text-gray-800 text-center mb-4">Support & Help</h2>
+        <div class="space-y-4 w-full">
+          <div class="bg-gray-50 border-l-4 border-blue-400 p-4 rounded">
+            <p class="font-semibold text-blue-700">How do I book a porter?</p>
+            <p class="text-xs text-gray-500 mt-1">Go to the booking page, fill in your details, and submit.</p>
+          </div>
+          <div class="bg-gray-50 border-l-4 border-green-400 p-4 rounded">
+            <p class="font-semibold text-green-700">How do I contact support?</p>
+            <p class="text-xs text-gray-500 mt-1">Email us at support@porterclone.com or call 1800-123-456.</p>
+          </div>
+          <div class="bg-gray-50 border-l-4 border-orange-400 p-4 rounded">
+            <p class="font-semibold text-orange-700">Can I cancel a booking?</p>
+            <p class="text-xs text-gray-500 mt-1">Yes, go to your orders and select the booking to cancel.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
